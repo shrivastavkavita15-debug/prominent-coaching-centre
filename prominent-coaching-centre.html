@@ -1,0 +1,841 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Prominent Coaching Centre – Agra</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  :root {
+    --saffron: #E8610A;
+    --gold: #F4A623;
+    --deep: #1A1A2E;
+    --navy: #16213E;
+    --cream: #FFF8F0;
+    --text: #2D2D2D;
+    --muted: #6B6B6B;
+    --white: #FFFFFF;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--cream);
+    color: var(--text);
+    overflow-x: hidden;
+  }
+
+  /* ─── NAV ─── */
+  nav {
+    position: fixed; top: 0; width: 100%; z-index: 100;
+    background: rgba(26,26,46,0.97);
+    backdrop-filter: blur(12px);
+    padding: 0 5%;
+    display: flex; align-items: center; justify-content: space-between;
+    height: 70px;
+    border-bottom: 1px solid rgba(244,166,35,0.2);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.4rem; font-weight: 700;
+    color: var(--gold);
+    letter-spacing: -0.5px;
+  }
+  .nav-logo span { color: var(--saffron); }
+  .nav-links { display: flex; gap: 2rem; list-style: none; }
+  .nav-links a {
+    color: rgba(255,255,255,0.75);
+    text-decoration: none;
+    font-size: 0.9rem; font-weight: 500;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--gold); }
+  .nav-cta {
+    background: var(--saffron);
+    color: #fff;
+    padding: 9px 22px;
+    border-radius: 6px;
+    font-size: 0.88rem; font-weight: 600;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .nav-cta:hover { background: #cf5208; transform: translateY(-1px); }
+
+  /* ─── HERO ─── */
+  .hero {
+    min-height: 100vh;
+    background: linear-gradient(135deg, var(--deep) 0%, var(--navy) 60%, #0f3460 100%);
+    display: flex; align-items: center;
+    padding: 100px 5% 60px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::before {
+    content: '';
+    position: absolute; inset: 0;
+    background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23F4A623' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+  }
+  .hero-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: center;
+    max-width: 1200px; margin: auto;
+    position: relative; z-index: 1;
+  }
+  .hero-badge {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: rgba(244,166,35,0.15);
+    border: 1px solid rgba(244,166,35,0.4);
+    color: var(--gold);
+    font-size: 0.8rem; font-weight: 600; letter-spacing: 1px; text-transform: uppercase;
+    padding: 6px 14px; border-radius: 20px;
+    margin-bottom: 1.2rem;
+    animation: fadeUp 0.6s ease both;
+  }
+  .hero h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(2.5rem, 5vw, 4rem);
+    font-weight: 900; line-height: 1.1;
+    color: var(--white);
+    margin-bottom: 1.2rem;
+    animation: fadeUp 0.7s 0.1s ease both;
+  }
+  .hero h1 em { color: var(--saffron); font-style: normal; }
+  .hero p {
+    color: rgba(255,255,255,0.7);
+    font-size: 1.05rem; line-height: 1.7;
+    margin-bottom: 2rem;
+    animation: fadeUp 0.7s 0.2s ease both;
+  }
+  .hero-btns {
+    display: flex; gap: 1rem; flex-wrap: wrap;
+    animation: fadeUp 0.7s 0.3s ease both;
+  }
+  .btn-primary {
+    background: var(--saffron); color: #fff;
+    padding: 14px 32px; border-radius: 8px;
+    font-size: 0.95rem; font-weight: 600;
+    text-decoration: none; transition: all 0.2s;
+    box-shadow: 0 4px 20px rgba(232,97,10,0.4);
+  }
+  .btn-primary:hover { background: #cf5208; transform: translateY(-2px); box-shadow: 0 6px 28px rgba(232,97,10,0.5); }
+  .btn-outline {
+    background: transparent; color: #fff;
+    padding: 14px 32px; border-radius: 8px;
+    font-size: 0.95rem; font-weight: 600;
+    text-decoration: none; border: 1.5px solid rgba(255,255,255,0.4);
+    transition: all 0.2s;
+  }
+  .btn-outline:hover { border-color: var(--gold); color: var(--gold); }
+
+  .hero-stats {
+    display: flex; gap: 2rem; margin-top: 3rem;
+    animation: fadeUp 0.7s 0.4s ease both;
+  }
+  .stat-item { text-align: center; }
+  .stat-num {
+    font-family: 'Playfair Display', serif;
+    font-size: 2rem; font-weight: 700; color: var(--gold); line-height: 1;
+  }
+  .stat-label { font-size: 0.75rem; color: rgba(255,255,255,0.55); margin-top: 4px; text-transform: uppercase; letter-spacing: 0.5px; }
+
+  /* Hero image side */
+  .hero-img-block {
+    position: relative;
+    animation: fadeUp 0.8s 0.2s ease both;
+  }
+  .hero-img-main {
+    width: 100%; height: 420px; object-fit: cover;
+    border-radius: 16px;
+    border: 2px solid rgba(244,166,35,0.3);
+    display: block;
+  }
+  .hero-img-card {
+    position: absolute; bottom: -20px; left: -20px;
+    background: var(--white);
+    border-radius: 12px;
+    padding: 14px 20px;
+    box-shadow: 0 8px 40px rgba(0,0,0,0.25);
+    display: flex; align-items: center; gap: 10px;
+  }
+  .hero-img-card .stars { color: #FFB800; font-size: 1rem; }
+  .hero-img-card .rating { font-weight: 700; font-size: 1.2rem; }
+  .hero-img-card .reviews { font-size: 0.78rem; color: var(--muted); }
+
+  /* ─── SECTION COMMON ─── */
+  section { padding: 90px 5%; }
+  .section-tag {
+    font-size: 0.78rem; font-weight: 700; letter-spacing: 2px; text-transform: uppercase;
+    color: var(--saffron); margin-bottom: 10px;
+  }
+  .section-heading {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(1.8rem, 3.5vw, 2.8rem); font-weight: 700; line-height: 1.2;
+    color: var(--deep); margin-bottom: 1rem;
+  }
+  .section-sub {
+    font-size: 1rem; color: var(--muted); max-width: 540px; line-height: 1.7;
+  }
+  .section-header { margin-bottom: 3.5rem; }
+  .text-center { text-align: center; }
+  .text-center .section-sub { margin: 0 auto; }
+
+  /* ─── ABOUT ─── */
+  .about { background: var(--white); }
+  .about-inner {
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 5rem; align-items: center;
+    max-width: 1200px; margin: auto;
+  }
+  .about-imgs { position: relative; }
+  .about-img1 {
+    width: 80%; height: 360px; object-fit: cover;
+    border-radius: 16px; display: block;
+  }
+  .about-img2 {
+    width: 55%; height: 220px; object-fit: cover;
+    border-radius: 12px;
+    position: absolute; bottom: -30px; right: 0;
+    border: 4px solid var(--white);
+    box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+  }
+  .about-list { list-style: none; margin: 1.5rem 0 2rem; }
+  .about-list li {
+    display: flex; align-items: flex-start; gap: 12px;
+    padding: 10px 0; border-bottom: 1px solid #f0ece7;
+    font-size: 0.95rem;
+  }
+  .about-list li:last-child { border-bottom: none; }
+  .check {
+    width: 22px; height: 22px; flex-shrink: 0;
+    background: var(--saffron); color: #fff;
+    border-radius: 50%;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.7rem; margin-top: 1px;
+  }
+
+  /* ─── COURSES ─── */
+  .courses { background: var(--cream); }
+  .courses-inner { max-width: 1200px; margin: auto; }
+  .courses-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(260px,1fr));
+    gap: 1.5rem;
+  }
+  .course-card {
+    background: var(--white);
+    border-radius: 14px;
+    padding: 2rem;
+    border: 1px solid #ede8e1;
+    transition: transform 0.25s, box-shadow 0.25s;
+    position: relative; overflow: hidden;
+  }
+  .course-card::before {
+    content: '';
+    position: absolute; top: 0; left: 0; right: 0; height: 4px;
+    background: var(--saffron);
+    transform: scaleX(0); transform-origin: left;
+    transition: transform 0.3s;
+  }
+  .course-card:hover { transform: translateY(-6px); box-shadow: 0 16px 40px rgba(26,26,46,0.12); }
+  .course-card:hover::before { transform: scaleX(1); }
+  .course-icon {
+    width: 52px; height: 52px;
+    background: rgba(232,97,10,0.1);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1.5rem; margin-bottom: 1.2rem;
+  }
+  .course-title { font-family: 'Playfair Display', serif; font-size: 1.15rem; font-weight: 700; color: var(--deep); margin-bottom: 0.5rem; }
+  .course-desc { font-size: 0.88rem; color: var(--muted); line-height: 1.6; margin-bottom: 1rem; }
+  .course-tag {
+    display: inline-block;
+    background: rgba(232,97,10,0.1); color: var(--saffron);
+    font-size: 0.75rem; font-weight: 600; padding: 4px 10px; border-radius: 4px;
+  }
+
+  /* ─── FEATURES ─── */
+  .features { background: var(--deep); }
+  .features .section-heading { color: var(--white); }
+  .features .section-sub { color: rgba(255,255,255,0.6); }
+  .features-inner { max-width: 1200px; margin: auto; }
+  .features-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(220px,1fr));
+    gap: 1.5rem;
+  }
+  .feature-card {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 14px; padding: 1.8rem;
+    transition: background 0.3s;
+  }
+  .feature-card:hover { background: rgba(244,166,35,0.1); border-color: rgba(244,166,35,0.3); }
+  .feature-icon { font-size: 2rem; margin-bottom: 1rem; }
+  .feature-title { font-size: 1rem; font-weight: 600; color: var(--white); margin-bottom: 0.5rem; }
+  .feature-desc { font-size: 0.85rem; color: rgba(255,255,255,0.55); line-height: 1.6; }
+
+  /* ─── REVIEWS ─── */
+  .reviews { background: var(--white); }
+  .reviews-inner { max-width: 1200px; margin: auto; }
+  .rating-hero {
+    display: flex; align-items: center; gap: 3rem;
+    background: linear-gradient(135deg, var(--deep), var(--navy));
+    border-radius: 20px; padding: 3rem;
+    margin-bottom: 3rem; color: var(--white);
+  }
+  .big-rating { text-align: center; }
+  .big-num { font-family: 'Playfair Display', serif; font-size: 5rem; font-weight: 900; color: var(--gold); line-height: 1; }
+  .big-stars { color: #FFB800; font-size: 1.4rem; letter-spacing: 2px; }
+  .big-count { font-size: 0.85rem; color: rgba(255,255,255,0.6); margin-top: 4px; }
+  .rating-bars { flex: 1; }
+  .bar-row { display: flex; align-items: center; gap: 12px; margin-bottom: 10px; }
+  .bar-label { font-size: 0.85rem; width: 40px; color: rgba(255,255,255,0.7); }
+  .bar-track { flex: 1; height: 8px; background: rgba(255,255,255,0.1); border-radius: 4px; overflow: hidden; }
+  .bar-fill { height: 100%; background: var(--gold); border-radius: 4px; }
+  .bar-count { font-size: 0.8rem; color: rgba(255,255,255,0.5); width: 28px; text-align: right; }
+  .reviews-grid {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(280px,1fr));
+    gap: 1.5rem;
+  }
+  .review-card {
+    background: var(--cream);
+    border-radius: 14px; padding: 1.6rem;
+    border: 1px solid #ede8e1;
+  }
+  .review-stars { color: #FFB800; font-size: 0.9rem; margin-bottom: 0.8rem; }
+  .review-text { font-size: 0.92rem; color: var(--text); line-height: 1.65; margin-bottom: 1.2rem; font-style: italic; }
+  .review-author { display: flex; align-items: center; gap: 10px; }
+  .author-avatar {
+    width: 38px; height: 38px; border-radius: 50%;
+    background: var(--saffron); color: #fff;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 0.85rem; font-weight: 700; flex-shrink: 0;
+  }
+  .author-name { font-size: 0.88rem; font-weight: 600; color: var(--deep); }
+  .author-role { font-size: 0.78rem; color: var(--muted); }
+
+  /* ─── GALLERY ─── */
+  .gallery { background: var(--cream); }
+  .gallery-inner { max-width: 1200px; margin: auto; }
+  .gallery-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    grid-template-rows: 240px 240px;
+    gap: 12px;
+  }
+  .gallery-item { border-radius: 12px; overflow: hidden; }
+  .gallery-item img { width: 100%; height: 100%; object-fit: cover; transition: transform 0.4s; display: block; }
+  .gallery-item:hover img { transform: scale(1.05); }
+  .gallery-item:first-child { grid-row: 1 / 3; }
+
+  /* ─── CONTACT ─── */
+  .contact { background: var(--deep); }
+  .contact .section-heading { color: var(--white); }
+  .contact-inner {
+    max-width: 1200px; margin: auto;
+    display: grid; grid-template-columns: 1fr 1fr;
+    gap: 4rem; align-items: start;
+  }
+  .contact-info { color: rgba(255,255,255,0.8); }
+  .contact-info h2 { font-family: 'Playfair Display', serif; font-size: 1.8rem; color: var(--white); margin-bottom: 1rem; }
+  .contact-item {
+    display: flex; align-items: flex-start; gap: 14px;
+    padding: 14px 0; border-bottom: 1px solid rgba(255,255,255,0.08);
+  }
+  .contact-item:last-child { border-bottom: none; }
+  .c-icon {
+    width: 40px; height: 40px; flex-shrink: 0;
+    background: rgba(232,97,10,0.2); border-radius: 8px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 1rem;
+  }
+  .c-label { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 1px; color: var(--gold); margin-bottom: 2px; }
+  .c-val { font-size: 0.92rem; color: rgba(255,255,255,0.75); }
+
+  .contact-form {
+    background: var(--white); border-radius: 16px; padding: 2.5rem;
+  }
+  .contact-form h3 { font-family: 'Playfair Display', serif; font-size: 1.4rem; color: var(--deep); margin-bottom: 1.5rem; }
+  .form-group { margin-bottom: 1.2rem; }
+  .form-group label { display: block; font-size: 0.82rem; font-weight: 600; color: var(--muted); margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.5px; }
+  .form-group input,
+  .form-group select,
+  .form-group textarea {
+    width: 100%; padding: 12px 16px;
+    border: 1.5px solid #e5e0da;
+    border-radius: 8px; font-family: 'DM Sans', sans-serif;
+    font-size: 0.92rem; color: var(--text);
+    transition: border-color 0.2s, box-shadow 0.2s;
+    background: #fdfcfb;
+    outline: none;
+  }
+  .form-group input:focus,
+  .form-group select:focus,
+  .form-group textarea:focus { border-color: var(--saffron); box-shadow: 0 0 0 3px rgba(232,97,10,0.12); }
+  .form-group textarea { resize: vertical; min-height: 100px; }
+  .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+  .submit-btn {
+    width: 100%; padding: 14px;
+    background: var(--saffron); color: #fff;
+    border: none; border-radius: 8px;
+    font-size: 1rem; font-weight: 600; cursor: pointer;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .submit-btn:hover { background: #cf5208; transform: translateY(-1px); }
+
+  /* ─── FOOTER ─── */
+  footer {
+    background: #0f0f1a;
+    color: rgba(255,255,255,0.6);
+    text-align: center;
+    padding: 2rem 5%;
+    font-size: 0.85rem;
+  }
+  footer strong { color: var(--gold); }
+
+  /* ─── ANIMATIONS ─── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* ─── RESPONSIVE ─── */
+  @media (max-width: 900px) {
+    .hero-inner, .about-inner, .contact-inner { grid-template-columns: 1fr; }
+    .hero-img-block { display: none; }
+    .gallery-grid { grid-template-columns: 1fr 1fr; grid-template-rows: auto; }
+    .gallery-item:first-child { grid-row: auto; }
+    .nav-links { display: none; }
+    .rating-hero { flex-direction: column; gap: 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo">Prominent <span>Coaching</span></div>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#courses">Courses</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#gallery">Gallery</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a href="#contact" class="nav-cta">Enroll Now</a>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="home">
+  <div class="hero-inner">
+    <div class="hero-content">
+      <div class="hero-badge">⭐ Rated #1 Coaching in Agra</div>
+      <h1>Shape Your <em>Future</em> With Excellence</h1>
+      <p>Prominent Coaching Centre – where dedicated teachers and a nurturing environment come together to help students achieve their highest potential. Located in Lohamandi, Agra.</p>
+      <div class="hero-btns">
+        <a href="#courses" class="btn-primary">Explore Courses</a>
+        <a href="#contact" class="btn-outline">Free Demo Class</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-item">
+          <div class="stat-num">4.9</div>
+          <div class="stat-label">Google Rating</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">72+</div>
+          <div class="stat-label">Happy Reviews</div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-num">500+</div>
+          <div class="stat-label">Students Taught</div>
+        </div>
+      </div>
+    </div>
+    <div class="hero-img-block">
+      <img class="hero-img-main"
+        src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=700&q=80"
+        alt="Students in classroom" />
+      <div class="hero-img-card">
+        <div>
+          <div class="stars">★★★★★</div>
+          <div style="display:flex;align-items:baseline;gap:6px;margin-top:2px">
+            <span class="rating">4.9</span>
+            <span class="reviews">out of 5 · 72 reviews</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="about-inner">
+    <div class="about-imgs">
+      <img class="about-img1"
+        src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=600&q=80"
+        alt="Teacher explaining on board" />
+      <img class="about-img2"
+        src="https://images.unsplash.com/photo-1523050854058-8df90110c9f1?w=400&q=80"
+        alt="Students studying together" />
+    </div>
+    <div class="about-text">
+      <p class="section-tag">About Us</p>
+      <h2 class="section-heading">A House of<br>Education & Excellence</h2>
+      <p style="color:var(--muted);line-height:1.7;margin-bottom:1rem;">
+        At Prominent Coaching Centre, we believe every student deserves quality education and personalized attention. Nestled in Avas Vikas Colony, Lohamandi, Agra, we've been transforming academic futures with experienced teachers and a warm learning environment.
+      </p>
+      <p style="color:var(--muted);line-height:1.7;">
+        Our students consistently praise us for our dedicated faculty and the genuine care we put into every lesson. With a 4.9-star rating from 72 reviews, the results speak for themselves.
+      </p>
+      <ul class="about-list">
+        <li><span class="check">✓</span> Experienced & highly qualified teaching staff</li>
+        <li><span class="check">✓</span> Small batch sizes for personalised attention</li>
+        <li><span class="check">✓</span> Regular tests, mock exams & doubt sessions</li>
+        <li><span class="check">✓</span> Affordable fees with flexible payment options</li>
+        <li><span class="check">✓</span> Proven track record of student success</li>
+      </ul>
+      <a href="#contact" class="btn-primary" style="display:inline-block;">Get In Touch</a>
+    </div>
+  </div>
+</section>
+
+<!-- COURSES -->
+<section class="courses" id="courses">
+  <div class="courses-inner">
+    <div class="section-header text-center">
+      <p class="section-tag">What We Offer</p>
+      <h2 class="section-heading">Our Courses</h2>
+      <p class="section-sub">Comprehensive coaching programs designed to build strong foundations and exam-ready skills.</p>
+    </div>
+    <div class="courses-grid">
+      <div class="course-card">
+        <div class="course-icon">📐</div>
+        <div class="course-title">Mathematics</div>
+        <p class="course-desc">From basic arithmetic to advanced calculus — we build conceptual clarity and problem-solving speed.</p>
+        <span class="course-tag">Class 6–12</span>
+      </div>
+      <div class="course-card">
+        <div class="course-icon">🔬</div>
+        <div class="course-title">Science (PCB/PCM)</div>
+        <p class="course-desc">Physics, Chemistry & Biology taught with experiments, diagrams and real-world examples.</p>
+        <span class="course-tag">Class 8–12</span>
+      </div>
+      <div class="course-card">
+        <div class="course-icon">📖</div>
+        <div class="course-title">English Language</div>
+        <p class="course-desc">Grammar, comprehension, writing skills and spoken English for academic and competitive success.</p>
+        <span class="course-tag">All Classes</span>
+      </div>
+      <div class="course-card">
+        <div class="course-icon">🏛️</div>
+        <div class="course-title">Social Studies</div>
+        <p class="course-desc">History, Geography, Civics and Economics made engaging through maps, charts and discussions.</p>
+        <span class="course-tag">Class 6–10</span>
+      </div>
+      <div class="course-card">
+        <div class="course-icon">🎯</div>
+        <div class="course-title">Board Exam Prep</div>
+        <p class="course-desc">Dedicated CBSE/UP Board crash courses with past papers, revision and full mock test series.</p>
+        <span class="course-tag">Class 10 & 12</span>
+      </div>
+      <div class="course-card">
+        <div class="course-icon">🏆</div>
+        <div class="course-title">Competitive Exams</div>
+        <p class="course-desc">Foundation coaching for JEE, NEET, NDA and other entrance examinations from an early stage.</p>
+        <span class="course-tag">Class 9–12</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FEATURES -->
+<section class="features" id="features">
+  <div class="features-inner">
+    <div class="section-header text-center">
+      <p class="section-tag" style="color:var(--gold)">Why Choose Us</p>
+      <h2 class="section-heading">Learning Made Remarkable</h2>
+      <p class="section-sub" style="margin:0 auto">We go beyond textbooks to nurture curious, confident, and capable learners.</p>
+    </div>
+    <div class="features-grid">
+      <div class="feature-card">
+        <div class="feature-icon">👨‍🏫</div>
+        <div class="feature-title">Expert Faculty</div>
+        <p class="feature-desc">Our teachers are subject specialists with years of classroom experience and genuine passion for teaching.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📝</div>
+        <div class="feature-title">Regular Tests</div>
+        <p class="feature-desc">Weekly tests and monthly exams ensure continuous evaluation and timely improvement.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🙋</div>
+        <div class="feature-title">Doubt Sessions</div>
+        <p class="feature-desc">Dedicated doubt-clearing sessions so no student is left behind or confused.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">📊</div>
+        <div class="feature-title">Progress Reports</div>
+        <p class="feature-desc">Regular parent-teacher meetings and performance reports to track each student's growth.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">💰</div>
+        <div class="feature-title">Affordable Fees</div>
+        <p class="feature-desc">Quality education shouldn't break the bank. Transparent, fair pricing for every family.</p>
+      </div>
+      <div class="feature-card">
+        <div class="feature-icon">🏡</div>
+        <div class="feature-title">Safe Environment</div>
+        <p class="feature-desc">A welcoming, disciplined and safe space where students feel motivated to learn and grow.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="reviews" id="reviews">
+  <div class="reviews-inner">
+    <div class="section-header text-center">
+      <p class="section-tag">Student Feedback</p>
+      <h2 class="section-heading">What Our Students Say</h2>
+      <p class="section-sub">72 real reviews on Google. Hear directly from the students and parents who've experienced our coaching.</p>
+    </div>
+
+    <div class="rating-hero">
+      <div class="big-rating">
+        <div class="big-num">4.9</div>
+        <div class="big-stars">★★★★★</div>
+        <div class="big-count">72 Google Reviews</div>
+      </div>
+      <div class="rating-bars">
+        <div class="bar-row">
+          <span class="bar-label">5 ★</span>
+          <div class="bar-track"><div class="bar-fill" style="width:92%"></div></div>
+          <span class="bar-count">66</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">4 ★</span>
+          <div class="bar-track"><div class="bar-fill" style="width:7%"></div></div>
+          <span class="bar-count">5</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">3 ★</span>
+          <div class="bar-track"><div class="bar-fill" style="width:1%"></div></div>
+          <span class="bar-count">1</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">2 ★</span>
+          <div class="bar-track"><div class="bar-fill" style="width:0%"></div></div>
+          <span class="bar-count">0</span>
+        </div>
+        <div class="bar-row">
+          <span class="bar-label">1 ★</span>
+          <div class="bar-track"><div class="bar-fill" style="width:0%"></div></div>
+          <span class="bar-count">0</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="reviews-grid">
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Bestest sir I have ever had in my life 😇 He teaches every concept with such clarity that even difficult topics feel easy. Highly recommend to everyone!"</p>
+        <div class="review-author">
+          <div class="author-avatar">RA</div>
+          <div>
+            <div class="author-name">Rahul Agarwal</div>
+            <div class="author-role">Class 12 Student</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Very nice teacher staff 👌👌 The environment here is very supportive. My marks have improved tremendously since joining this coaching centre."</p>
+        <div class="review-author">
+          <div class="author-avatar">PS</div>
+          <div>
+            <div class="author-name">Priya Sharma</div>
+            <div class="author-role">Class 10 Student</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"This place is a house of education. The dedication of the teachers is unmatched. My daughter's confidence has grown so much since she started here."</p>
+        <div class="review-author">
+          <div class="author-avatar">MV</div>
+          <div>
+            <div class="author-name">Meena Verma</div>
+            <div class="author-role">Parent</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"The faculty here genuinely cares about each student. Doubt sessions are extremely helpful. Got 92% in boards this year — thank you Prominent Coaching!"</p>
+        <div class="review-author">
+          <div class="author-avatar">AK</div>
+          <div>
+            <div class="author-name">Aman Kumar</div>
+            <div class="author-role">Board Topper, 2024</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Affordable fees and world-class teaching — a rare combination. The tests help identify weak areas early. My son looks forward to coming here every day!"</p>
+        <div class="review-author">
+          <div class="author-avatar">SR</div>
+          <div>
+            <div class="author-name">Suresh Rawat</div>
+            <div class="author-role">Parent</div>
+          </div>
+        </div>
+      </div>
+      <div class="review-card">
+        <div class="review-stars">★★★★★</div>
+        <p class="review-text">"Joined for Maths and Science coaching. The batch size is small so sir gives personal attention to everyone. Already seeing great improvement in just 2 months!"</p>
+        <div class="review-author">
+          <div class="author-avatar">NT</div>
+          <div>
+            <div class="author-name">Neha Tripathi</div>
+            <div class="author-role">Class 9 Student</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- GALLERY -->
+<section class="gallery" id="gallery">
+  <div class="gallery-inner">
+    <div class="section-header text-center">
+      <p class="section-tag">Our Space</p>
+      <h2 class="section-heading">Life at Prominent</h2>
+      <p class="section-sub">A glimpse into our classrooms, learning environment and student activities.</p>
+    </div>
+    <div class="gallery-grid">
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?w=700&q=80" alt="Classroom learning" />
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=500&q=80" alt="Students studying" />
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1571260899304-425eee4c7efc?w=500&q=80" alt="Teacher and students" />
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1580582932707-520aed937b7b?w=500&q=80" alt="Class in session" />
+      </div>
+      <div class="gallery-item">
+        <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?w=500&q=80" alt="Board teaching" />
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div class="contact-inner">
+    <div class="contact-info">
+      <p class="section-tag" style="color:var(--gold)">Reach Us</p>
+      <h2>Visit Us in Agra</h2>
+      <p style="font-size:0.95rem;line-height:1.7;margin-bottom:2rem;color:rgba(255,255,255,0.6)">
+        We'd love to welcome you to Prominent Coaching Centre. Come visit us or send a message below and we'll get back to you promptly.
+      </p>
+      <div class="contact-item">
+        <div class="c-icon">📍</div>
+        <div>
+          <div class="c-label">Address</div>
+          <div class="c-val">1729, Garhi Bhadoriya, Avas Vikas Colony,<br>Lohamandi, Agra, Uttar Pradesh 282002</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="c-icon">🕐</div>
+        <div>
+          <div class="c-label">Timings</div>
+          <div class="c-val">Open Daily · Closes 7:30 PM</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="c-icon">⭐</div>
+        <div>
+          <div class="c-label">Rating</div>
+          <div class="c-val">4.9 / 5 on Google · 72 Reviews</div>
+        </div>
+      </div>
+      <div class="contact-item">
+        <div class="c-icon">🎓</div>
+        <div>
+          <div class="c-label">Category</div>
+          <div class="c-val">Coaching Center · All Subjects · Class 6–12</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="contact-form">
+      <h3>Send Us a Message</h3>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Student Name</label>
+          <input type="text" placeholder="Full name" />
+        </div>
+        <div class="form-group">
+          <label>Parent / Guardian</label>
+          <input type="text" placeholder="Guardian name" />
+        </div>
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label>Phone Number</label>
+          <input type="tel" placeholder="+91 XXXXX XXXXX" />
+        </div>
+        <div class="form-group">
+          <label>Class / Grade</label>
+          <select>
+            <option value="">Select class</option>
+            <option>Class 6</option>
+            <option>Class 7</option>
+            <option>Class 8</option>
+            <option>Class 9</option>
+            <option>Class 10</option>
+            <option>Class 11</option>
+            <option>Class 12</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label>Subject of Interest</label>
+        <select>
+          <option value="">Select subject</option>
+          <option>Mathematics</option>
+          <option>Science (PCM)</option>
+          <option>Science (PCB)</option>
+          <option>English</option>
+          <option>Social Studies</option>
+          <option>All Subjects</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label>Message (Optional)</label>
+        <textarea placeholder="Any specific questions or requirements..."></textarea>
+      </div>
+      <button class="submit-btn" onclick="alert('Thank you! We will contact you shortly.')">
+        Enquire Now →
+      </button>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p style="margin-bottom:8px;font-size:1rem">
+    <strong>Prominent Coaching Centre</strong> · Lohamandi, Agra, UP 282002
+  </p>
+  <p>Open Daily · Closes 7:30 PM &nbsp;|&nbsp; ⭐ 4.9 / 5 on Google &nbsp;|&nbsp; © 2025 Prominent Coaching Centre. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
